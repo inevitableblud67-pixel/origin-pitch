@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIGIN | E-Summit 2026 — E-Cell IIT Hyderabad | Partnership & Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Extracted Theme Palette */
+      --bg-parchment: #FAF8F3;
+      --bg-warm: #F2EDE3;
+      --bg-glow: #FFFDF9;
+      --ink-primary: #1F262E;
+      --ink-body: #3B424A;
+      --ink-muted: #6C747D;
+      --accent-cobalt: #2473A8;
+      --accent-cobalt-dark: #18537B;
+      --accent-cobalt-tint: rgba(36, 115, 168, 0.09);
+      --dark-obsidian: #182028;
+      --dark-surface: #222B35;
+      --grid-minor: rgba(208, 200, 186, 0.34);
+      --grid-major: rgba(186, 177, 161, 0.45);
+      --rule-line: #CBC3B4;
+      --compass-wash: #D8D1C4;
+      --placeholder-bg: rgba(36, 115, 168, 0.08);
+      --placeholder-border: rgba(36, 115, 168, 0.38);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --slide-w: 1280px;
+      --slide-h: 720px;
+      --slide-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      background-color: #13181E;
+      font-family: var(--font-body);
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: #13181E;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Presentation Stage */
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0 80px;
+    }
+
+    .slide-shell {
+      width: calc(var(--slide-w) * var(--slide-scale));
+      height: calc(var(--slide-h) * var(--slide-scale));
+      position: relative;
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform: scale(var(--slide-scale));
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 50% 48%, var(--bg-glow) 0%, rgba(250, 248, 243, 0.65) 55%, var(--bg-warm) 100%),
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size: 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      display: flex;
+      flex-direction: column;
+      padding: 44px 56px 56px;
+      color: var(--ink-body);
+    }
+
+    /* Dark Contrast Slides */
+    .slide--dark {
+      background-color: var(--dark-obsidian);
+      background-image:
+        radial-gradient(circle at 72% 45%, rgba(36, 115, 168, 0.22) 0%, rgba(24, 32, 40, 0.92) 60%, #11171D 100%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 96px 96px, 96px 96px;
+      color: #E7EBF0;
+    }
+
+    .slide--dark .slide-title,
+    .slide--dark h1,
+    .slide--dark h2,
+    .slide--dark h3 {
+      color: #FAF8F3;
+    }
+
+    .slide--dark .eyebrow {
+      color: #66B2E2;
+    }
+
+    .slide--dark .muted {
+      color: #A2AFBD;
+    }
+
+    .slide--dark .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #A2AFBD;
+    }
+
+    .slide--dark .footer-brand strong {
+      color: #FAF8F3;
+    }
+
+    /* Background Watermarks */
+    .bg-compass {
+      position: absolute;
+      right: -46px;
+      bottom: -46px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.38;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide--dark .bg-compass {
+      opacity: 0.14;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-cobalt);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      position: relative;
+    }
+
+    .slide-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--rule-line);
+    }
+
+    .slide--dark .slide-header::after {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+      margin-top: 6px;
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 390px;
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    .slide--dark .slide-subtitle {
+      color: #A2AFBD;
+    }
+
+    .display-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+    }
+
+    /* Architectural Rule Divider (matching reference ticks) */
+    .arch-rule {
+      position: relative;
+      height: 1px;
+      background: var(--rule-line);
+      margin: 14px 0;
+    }
+    .arch-rule::before,
+    .arch-rule::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 10px;
+      height: 1px;
+      background: var(--rule-line);
+      transform: rotate(-45deg);
+      transform-origin: bottom left;
+    }
+    .arch-rule::before { left: 0; }
+    .arch-rule::after { right: -7px; }
+
+    /* Placeholder Tag Styling */
+    .ph {
+      display: inline-block;
+      background: var(--placeholder-bg);
+      border: 1px dashed var(--placeholder-border);
+      color: var(--accent-cobalt-dark);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+
+    .slide--dark .ph {
+      background: rgba(102, 178, 226, 0.14);
+      border-color: rgba(102, 178, 226, 0.45);
+      color: #8FD0F8;
+    }
+
+    /* Cards & Layout Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .card {
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid #DFD8CA;
+      border-radius: 6px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cobalt);
+      box-shadow: 0 10px 24px rgba(31, 38, 46, 0.06);
+    }
+
+    .card--dark {
+      background: var(--dark-obsidian);
+      border: 1px solid #2D3844;
+      color: #E7EBF0;
+    }
+
+    .card--dark h3, .card--dark h4 { color: #FAF8F3; }
+
+    .card--accent {
+      border-top: 3px solid var(--accent-cobalt);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .stat-num--blue {
+      color: var(--accent-cobalt);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-cobalt-tint);
+      color: var(--accent-cobalt);
+    }
+
+    .pill--dark {
+      background: var(--ink-primary);
+      color: #FAF8F3;
+    }
+
+    .muted { color: var(--ink-muted); }
+
+    .photo-box {
+      background: linear-gradient(135deg, rgba(36, 115, 168, 0.06), rgba(203, 195, 180, 0.22));
+      border: 1.5px dashed #B9B09F;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      gap: 6px;
+    }
+
+    /* Sticky Slide Footer */
+    .slide-footer {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 18px;
+      height: 28px;
+      border-top: 1px solid var(--rule-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      z-index: 5;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand strong {
+      font-family: var(--font-display);
+      letter-spacing: 0.18em;
+      color: var(--ink-primary);
+      font-size: 12px;
+    }
+
+    .footer-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-cobalt);
+      display: inline-block;
+    }
+
+    .slide-num {
+      font-weight: 700;
+      color: var(--accent-cobalt);
+    }
+
+    /* Tables */
+    table.deck-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid #DCD4C5;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    table.deck-table th {
+      background: var(--ink-primary);
+      color: #FAF8F3;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    table.deck-table th:not(:first-child),
+    table.deck-table td:not(:first-child) {
+      text-align: center;
+    }
+
+    table.deck-table td {
+      padding: 5.5px 12px;
+      border-bottom: 1px solid #EAE3D5;
+      color: var(--ink-body);
+    }
+
+    table.deck-table tr:nth-child(even) td {
+      background: rgba(242, 237, 227, 0.45);
+    }
+
+    .check {
+      color: var(--accent-cobalt);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .dash {
+      color: #B7B0A2;
+    }
+
+    /* Animations */
+    .anim {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.in-view .anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.in-view .d1 { transition-delay: 0.08s; }
+    .slide.in-view .d2 { transition-delay: 0.16s; }
+    .slide.in-view .d3 { transition-delay: 0.24s; }
+    .slide.in-view .d4 { transition-delay: 0.32s; }
+
+    /* Navigation HUD */
+    .hud {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 32, 40, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #FAF8F3;
+      font-size: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hud button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FAF8F3;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .hud button:hover {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+    }
+
+    .hud-counter {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0 6px;
+      color: #8FD0F8;
+    }
+
+    /* Slide Overview Modal */
+    .overview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 21, 27, 0.95);
+      z-index: 1000;
+      padding: 36px;
+      overflow-y: auto;
+    }
+
+    .overview-modal.open {
+      display: block;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 20px auto 0;
+    }
+
+    .overview-item {
+      background: var(--bg-parchment);
+      color: var(--ink-primary);
+      border-radius: 6px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .overview-item:hover {
+      border-color: var(--accent-cobalt);
+      transform: translateY(-2px);
+    }
+
+    /* Print to PDF */
+    @media print {
+      @page {
+        size: 13.3333in 7.5in;
+        margin: 0;
+      }
+      html, body {
+        background: #FAF8F3 !important;
+        scroll-snap-type: none;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .hud, .overview-modal {
+        display: none !important;
+      }
+      .deck {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .slide-shell {
+        width: 1280px !important;
+        height: 720px !important;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide {
+        transform: none !important;
+      }
+      .anim {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Controls -->
+  <div class="hud" aria-label="Presentation Navigation">
+    <button type="button" id="prevBtn" title="Previous Slide (Left/Up Arrow)">← Prev</button>
+    <span class="hud-counter" id="hudCounter">01 / 21</span>
+    <button type="button" id="nextBtn" title="Next Slide (Right/Down Arrow)">Next →</button>
+    <button type="button" id="gridBtn" title="Slide Index (G)">Index</button>
+    <button type="button" onclick="window.print()" title="Export to PDF">PDF</button>
+  </div>
+
+  <!-- Slide Index Drawer -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;color:#FAF8F3;">
+      <div>
+        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#66B2E2;font-weight:700;">ORIGIN • E-SUMMIT 2026</div>
+        <h2 style="font-family:var(--font-display);font-size:28px;">Slide Index (21 Slides)</h2>
+      </div>
+      <button type="button" id="closeGridBtn" style="background:var(--accent-cobalt);border:none;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <div class="slide-shell">
+      <section class="slide in-view" data-title="01. Cover — ORIGIN">
+        <!-- Concentric Big-Bang Expansion Motif -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;" viewBox="0 0 1280 720" fill="none">
+          <circle cx="640" cy="340" r="110" stroke="#2473A8" stroke-opacity="0.14" stroke-width="1.2" />
+          <circle cx="640" cy="340" r="195" stroke="#2473A8" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="640" cy="340" r="290" stroke="#BDB4A4" stroke-opacity="0.35" stroke-width="1" />
+          <circle cx="640" cy="340" r="400" stroke="#BDB4A4" stroke-opacity="0.22" stroke-width="1" />
+          <line x1="640" y1="0" x2="640" y2="720" stroke="#2473A8" stroke-opacity="0.08" stroke-width="1" />
+          <line x1="0" y1="340" x2="1280" y2="340" stroke="#2473A8" stroke-opacity="0.08" stroke-width="1" />
+          <circle cx="640" cy="340" r="5" fill="#2473A8" />
+        </svg>
+
+        <!-- Reference Compass Watermark -->
+        <svg class="bg-compass" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="82" stroke="#BDB5A6" stroke-width="1.5" />
+          <circle cx="100" cy="100" r="64" stroke="#BDB5A6" stroke-width="1" stroke-dasharray="3 4" />
+          <polygon points="100,8 114,86 100,100 86,86" fill="#B5AD9E" />
+          <polygon points="100,192 114,114 100,100 86,114" fill="#CFC7B8" />
+          <polygon points="8,100 86,86 100,100 86,114" fill="#CFC7B8" />
+          <polygon points="192,100 114,86 100,100 114,114" fill="#B5AD9E" />
+          <circle cx="100" cy="100" r="7" fill="#FAF8F3" stroke="#9B9384" stroke-width="2" />
+          <text x="95" y="24" font-family="Playfair Display" font-size="11" fill="#9B9384" font-weight="700">N</text>
+        </svg>
+
+        <div class="slide-inner" style="justify-content:center;align-items:center;text-align:center;">
+          <div class="anim d1" style="font-size:13px;font-weight:700;letter-spacing:0.28em;color:var(--accent-cobalt);text-transform:uppercase;margin-bottom:18px;">
+            E-CELL &nbsp;|&nbsp; IIT HYDERABAD
+          </div>
+
+          <div class="anim d2" style="position:relative;padding:18px 48px;">
+            <span style="position:absolute;top:0;left:0;font-size:11px;font-weight:700;color:var(--accent-cobalt);letter-spacing:0.12em;">[0, 0]</span>
+            <h1 class="display-wordmark" style="font-size:108px;line-height:1;letter-spacing:0.22em;margin-right:-0.22em;">ORIGIN</h1>
+          </div>
+
+          <p class="anim d2" style="font-family:var(--font-display);font-style:italic;font-size:26px;color:var(--accent-cobalt);margin-top:8px;">
+            Every Giant Starts at Zero.
+          </p>
+
+          <div class="arch-rule anim d3" style="width:520px;margin:28px auto;"></div>
+
+          <div class="anim d3" style="display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600;color:var(--ink-primary);">
+            <span>E-Summit 2026</span>
+            <span class="footer-dot"></span>
+            <span class="ph">[DD–DD MONTH 2026]</span>
+            <span class="footer-dot"></span>
+            <span class="ph">[IIT Hyderabad Campus, Kandi, Telangana]</span>
+          </div>
+
+          <div class="anim d4" style="margin-top:26px;display:flex;gap:12px;">
+            <span class="pill">Official Partnership &amp; Sponsorship Deck</span>
+            <span class="pill pill--dark">Sponsors • Speakers • Startups • Investors</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>E-Summit 2026 • E-Cell IIT Hyderabad</span></div>
+          <div class="slide-num">01 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 02: MANIFESTO ==================== -->
+    <div class="slide-shell">
+      <section class="slide slide--dark" data-title="02. Manifesto — What Origin Means">
+        <!-- Hero Genesis Spark SVG -->
+        <svg style="position:absolute;right:56px;top:90px;width:430px;height:430px;pointer-events:none;opacity:0.9;" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="160" stroke="#66B2E2" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="200" cy="200" r="110" stroke="#66B2E2" stroke-opacity="0.28" stroke-width="1.2" />
+          <circle cx="200" cy="200" r="58" stroke="#FAF8F3" stroke-opacity="0.35" stroke-width="1.2" />
+          <!-- Radial Big Bang Sparks -->
+          <line x1="200" y1="20" x2="200" y2="380" stroke="#66B2E2" stroke-opacity="0.25" stroke-width="1" />
+          <line x1="20" y1="200" x2="380" y2="200" stroke="#66B2E2" stroke-opacity="0.25" stroke-width="1" />
+          <line x1="72" y1="72" x2="328" y2="328" stroke="#FAF8F3" stroke-opacity="0.16" stroke-width="1" />
+          <line x1="328" y1="72" x2="72" y2="328" stroke="#FAF8F3" stroke-opacity="0.16" stroke-width="1" />
+          <!-- Genesis Point -->
+          <circle cx="200" cy="200" r="14" fill="#2473A8" />
+          <circle cx="200" cy="200" r="5" fill="#FAF8F3" />
+          <text x="220" y="194" fill="#8FD0F8" font-size="11" font-family="Plus Jakarta Sans" font-weight="700" letter-spacing="2">DAY ONE [0,0]</text>
+        </svg>
+
+        <div class="slide-inner" style="justify-content:center;max-width:740px;">
+          <div class="eyebrow anim d1">The Manifesto</div>
+          <h2 class="anim d2" style="font-family:var(--font-display);font-size:52px;line-height:1.15;margin:18px 0 24px;">
+            The world applauds the milestone.<br/>
+            <span style="color:#66B2E2;font-style:italic;">Origin celebrates the first line.</span>
+          </h2>
+          <p class="anim d3" style="font-size:20px;line-height:1.65;color:#D6DFE8;font-weight:400;">
+            Every iconic company began as a rough sketch, an unanswered question, and a quiet decision to build out of nothing. Origin strips away the distance between beginner and giant—honoring the curiosity, grit, and raw courage of Day One. You don’t need it all figured out to start; you just need to start.
+          </p>
+          <div class="anim d4" style="margin-top:34px;display:flex;align-items:center;gap:20px;">
+            <div style="height:2px;width:54px;background:#66B2E2;"></div>
+            <span style="font-family:var(--font-display);font-size:18px;letter-spacing:0.06em;color:#FAF8F3;">
+              Every Giant Starts at Zero.
+            </span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Manifesto</span></div>
+          <div class="slide-num">02 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 03: ABOUT E-CELL IITH ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="03. About E-Cell IIT Hyderabad">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">The Organizers</div>
+            <h2 class="slide-title">About E-Cell IIT Hyderabad</h2>
+          </div>
+          <p class="slide-subtitle">Catalyzing student entrepreneurship from first spark to scalable venture.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:20px;">
+          <div class="grid-2 anim d1" style="grid-template-columns:1.15fr 0.85fr;align-items:stretch;">
+            <div class="card card--accent" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">Our Mission &amp; Story</span>
+                <h3 style="font-family:var(--font-display);font-size:24px;color:var(--ink-primary);margin:12px 0 10px;">
+                  Turning Campus Curiosity into Deep-Tech &amp; High-Impact Ventures
+                </h3>
+                <p style="font-size:14px;line-height:1.65;">
+                  Founded in <span class="ph">[YEAR FOUNDED]</span>, the Entrepreneurship Cell of IIT Hyderabad is the student-led nerve center for innovation on campus. We bridge technical brilliance with business execution through year-round incubation mentorship, founder dialogues, pitch clinics, and our flagship annual summit.
+                </p>
+              </div>
+              <div class="arch-rule"></div>
+              <div style="font-size:13px;line-height:1.6;">
+                <strong style="color:var(--accent-cobalt);">What We’ve Built:</strong>
+                <span class="ph">[FLAGSHIP INITIATIVES / CAMPUS PROGRAMS / STARTUP COMMUNITIES]</span> connecting students directly with founders, angel networks, and research labs.
+              </div>
+            </div>
+
+            <!-- Hero Visual: Roots-to-Growth Geometric Sprout SVG -->
+            <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(36,115,168,0.04);">
+              <svg width="260" height="220" viewBox="0 0 260 220" fill="none">
+                <line x1="20" y1="150" x2="240" y2="150" stroke="#9B9384" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Roots below zero line -->
+                <path d="M130 150 C130 175, 105 182, 86 202" stroke="#9B9384" stroke-width="1.5"/>
+                <path d="M130 150 C130 175, 155 182, 174 202" stroke="#9B9384" stroke-width="1.5"/>
+                <path d="M130 150 L130 206" stroke="#9B9384" stroke-width="1.5"/>
+                <!-- Stem & Growth Nodes above zero line -->
+                <path d="M130 150 L130 48" stroke="#1F262E" stroke-width="2.5"/>
+                <path d="M130 112 C102 106, 84 88, 76 68" stroke="#2473A8" stroke-width="2"/>
+                <path d="M130 92 C158 86, 178 68, 186 48" stroke="#2473A8" stroke-width="2"/>
+                <circle cx="130" cy="150" r="6" fill="#2473A8"/>
+                <circle cx="130" cy="44" r="8" fill="#1F262E"/>
+                <circle cx="76" cy="68" r="6" fill="#2473A8"/>
+                <circle cx="186" cy="48" r="6" fill="#2473A8"/>
+                <text x="142" y="144" font-size="10" font-weight="700" fill="#2473A8">GROUND ZERO</text>
+              </svg>
+              <div style="font-size:12px;font-weight:700;color:var(--ink-primary);letter-spacing:0.08em;text-transform:uppercase;">From Roots to Scale</div>
+            </div>
+          </div>
+
+          <div class="grid-4 anim d2">
+            <div class="card">
+              <div class="stat-num stat-num--blue"><span class="ph">[XX+]</span></div>
+              <div class="stat-label">Years of Legacy</div>
+              <p style="font-size:12px;margin-top:6px;" class="muted">Driving campus entrepreneurship</p>
+            </div>
+            <div class="card">
+              <div class="stat-num"><span class="ph">[XX+]</span></div>
+              <div class="stat-label">Startups Supported</div>
+              <p style="font-size:12px;margin-top:6px;" class="muted">Student &amp; alumni ventures</p>
+            </div>
+            <div class="card">
+              <div class="stat-num stat-num--blue"><span class="ph">[X,XXX+]</span></div>
+              <div class="stat-label">Community Members</div>
+              <p style="font-size:12px;margin-top:6px;" class="muted">Builders across India</p>
+            </div>
+            <div class="card">
+              <div class="stat-num"><span class="ph">[XX+]</span></div>
+              <div class="stat-label">Annual Events</div>
+              <p style="font-size:12px;margin-top:6px;" class="muted">Talks, bootcamps &amp; challenges</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>About E-Cell IITH</span></div>
+          <div class="slide-num">03 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 04: ABOUT IIT HYDERABAD ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="04. About IIT Hyderabad">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Institutional Pedigree</div>
+            <h2 class="slide-title">About IIT Hyderabad</h2>
+          </div>
+          <p class="slide-subtitle">A premier institute built on interdisciplinary research, design thinking, and deep-tech creation.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:20px;">
+          <div class="grid-3 anim d1">
+            <div class="card card--accent">
+              <div class="pill">Brand Credibility</div>
+              <h3 style="font-family:var(--font-display);font-size:21px;color:var(--ink-primary);margin:12px 0 8px;">Top-Tier Engineering &amp; Innovation</h3>
+              <p style="font-size:13.5px;line-height:1.6;">
+                Ranked <span class="ph">[NIRF RANKING / YEAR]</span> among engineering institutions in India, IITH houses <span class="ph">[X,XXX+]</span> bright minds across engineering, design, AI, and sciences.
+              </p>
+            </div>
+            <div class="card card--accent">
+              <div class="pill">Startup Ecosystem</div>
+              <h3 style="font-family:var(--font-display);font-size:21px;color:var(--ink-primary);margin:12px 0 8px;">Research-to-Market Engine</h3>
+              <p style="font-size:13.5px;line-height:1.6;">
+                Backed by incubators and centers like <span class="ph">[iTIC / TiHAN / FABCI / RESEARCH PARK DETAILS]</span>, IITH actively translates lab breakthroughs into commercial startups.
+              </p>
+            </div>
+            <div class="card card--accent">
+              <div class="pill">Location Advantage</div>
+              <h3 style="font-family:var(--font-display);font-size:21px;color:var(--ink-primary);margin:12px 0 8px;">Hyderabad Tech Corridor</h3>
+              <p style="font-size:13.5px;line-height:1.6;">
+                Located along the fast-growing Hyderabad–Sangareddy belt, just <span class="ph">[XX mins]</span> from HITEC City &amp; T-Hub—giving partners effortless access to talent and ecosystem leaders.
+              </p>
+            </div>
+          </div>
+
+          <!-- Visual Strip: Campus Photo + Architectural Ecosystem Topology -->
+          <div class="grid-2 anim d2" style="grid-template-columns:1.1fr 0.9fr;flex:1;">
+            <div class="photo-box">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span><span class="ph">[INSERT IITH CAMPUS / ICONIC ARCHITECTURE PHOTO]</span></span>
+              <span style="font-weight:400;font-size:11px;">Recommended: Aerial campus shot or Academic Block / Convention Center</span>
+            </div>
+            <div class="card card--dark" style="display:flex;align-items:center;gap:20px;">
+              <svg width="130" height="130" viewBox="0 0 130 130" fill="none" style="flex-shrink:0;">
+                <circle cx="65" cy="65" r="52" stroke="#66B2E2" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+                <circle cx="65" cy="65" r="30" stroke="#FAF8F3" stroke-opacity="0.45"/>
+                <circle cx="65" cy="65" r="8" fill="#2473A8"/>
+                <circle cx="65" cy="13" r="5" fill="#66B2E2"/>
+                <circle cx="112" cy="88" r="5" fill="#66B2E2"/>
+                <circle cx="18" cy="88" r="5" fill="#66B2E2"/>
+                <line x1="65" y1="65" x2="65" y2="13" stroke="#66B2E2" stroke-opacity="0.5"/>
+                <line x1="65" y1="65" x2="112" y2="88" stroke="#66B2E2" stroke-opacity="0.5"/>
+                <line x1="65" y1="65" x2="18" y2="88" stroke="#66B2E2" stroke-opacity="0.5"/>
+              </svg>
+              <div>
+                <div style="font-size:11px;letter-spacing:0.15em;color:#66B2E2;font-weight:700;text-transform:uppercase;">Ecosystem Nexus</div>
+                <h4 style="font-family:var(--font-display);font-size:20px;margin:6px 0 8px;">Academia × Capital × Industry</h4>
+                <p style="font-size:12.5px;color:#B8C4D0;line-height:1.55;">
+                  Deep-tech talent, <span class="ph">[XX+ Patents / Funded Startups]</span>, and strong alumni networks across global tech hubs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>About IIT Hyderabad</span></div>
+          <div class="slide-num">04 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 05: ABOUT THE SUMMIT ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="05. About the Summit & Theme">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Vision &amp; Identity</div>
+            <h2 class="slide-title">About E-Summit: ORIGIN</h2>
+          </div>
+          <p class="slide-subtitle">Where students, founders, and investors meet on equal ground—at the starting point.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:20px;">
+          <div class="grid-2 anim d1" style="grid-template-columns:1.2fr 0.8fr;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <div class="eyebrow" style="margin-bottom:6px;">01 / Why Origin?</div>
+                <p style="font-size:14px;line-height:1.6;">
+                  E-Summit brings together people at every stage of the entrepreneurial journey. Origin reminds aspiring builders that every founder and investor on stage once stood at zero—creating a grounded, honest, and empowering atmosphere.
+                </p>
+              </div>
+              <div class="card">
+                <div class="eyebrow" style="margin-bottom:6px;">02 / What Attendees Experience</div>
+                <p style="font-size:14px;line-height:1.6;">
+                  From zero-to-one keynote deconstructions and live capital pitching to hands-on buildathons, product expos, and unfiltered founders’ lounges—every touchpoint is designed to spark action.
+                </p>
+              </div>
+              <div class="card card--accent">
+                <div class="eyebrow" style="margin-bottom:6px;">03 / Visual Language &amp; Palette</div>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;"><i style="width:16px;height:16px;border-radius:3px;background:#FAF8F3;border:1px solid #C8C0B2;display:inline-block;"></i>#FAF8F3 Parchment</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;"><i style="width:16px;height:16px;border-radius:3px;background:#1F262E;display:inline-block;"></i>#1F262E Charcoal</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;"><i style="width:16px;height:16px;border-radius:3px;background:#2473A8;display:inline-block;"></i>#2473A8 Cobalt</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;"><i style="width:16px;height:16px;border-radius:3px;background:#D8D1C4;display:inline-block;"></i>#D8D1C4 Blueprint</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Visual: 0 -> Orbit Expansion -->
+            <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+              <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+                <circle cx="130" cy="130" r="110" stroke="#66B2E2" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+                <circle cx="130" cy="130" r="78" stroke="#66B2E2" stroke-opacity="0.45"/>
+                <ellipse cx="130" cy="130" rx="112" ry="42" transform="rotate(-24 130 130)" stroke="#FAF8F3" stroke-opacity="0.35"/>
+                <ellipse cx="130" cy="130" rx="112" ry="42" transform="rotate(24 130 130)" stroke="#66B2E2" stroke-opacity="0.45"/>
+                <text x="130" y="148" text-anchor="middle" font-family="Playfair Display" font-size="64" font-weight="700" fill="#FAF8F3">0</text>
+                <circle cx="212" cy="72" r="5" fill="#66B2E2"/>
+                <circle cx="48" cy="188" r="5" fill="#FAF8F3"/>
+              </svg>
+              <div style="font-family:var(--font-display);font-size:20px;margin-top:6px;">The Zero Point</div>
+              <p style="font-size:12px;color:#A2AFBD;margin-top:4px;max-width:260px;">Blank canvas, first line, genesis coordinate—expanding into infinite trajectory.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>About the Summit</span></div>
+          <div class="slide-num">05 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 06: EVENT AT A GLANCE ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="06. Event at a Glance">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Scale &amp; Snapshot</div>
+            <h2 class="slide-title">Event at a Glance</h2>
+          </div>
+          <p class="slide-subtitle">Key operational metrics and projected participation for E-Summit 2026.</p>
+        </div>
+
+        <div class="slide-inner" style="justify-content:center;gap:22px;">
+          <div class="grid-3 anim d1">
+            <div class="card card--dark" style="padding:26px;">
+              <div class="eyebrow" style="color:#66B2E2;">Summit Dates</div>
+              <div style="font-family:var(--font-display);font-size:32px;margin:10px 0 6px;"><span class="ph">[DD–DD MONTH 2026]</span></div>
+              <div style="font-size:13px;color:#A2AFBD;"><span class="ph">[X]</span> Days of high-energy programming</div>
+            </div>
+            <div class="card card--dark" style="padding:26px;grid-column:span 2;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="eyebrow" style="color:#66B2E2;">Venue</div>
+                <div style="font-family:var(--font-display);font-size:32px;margin:10px 0 6px;"><span class="ph">[IIT HYDERABAD CAMPUS — CONVENTION CENTER / ARENA]</span></div>
+                <div style="font-size:13px;color:#A2AFBD;">Kandi, Sangareddy, Hyderabad Metropolitan Region</div>
+              </div>
+              <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+                <circle cx="43" cy="43" r="38" stroke="#66B2E2" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+                <path d="M43 16 C31 16 22 25 22 37 C22 52 43 70 43 70 C43 70 64 52 64 37 C64 25 55 16 43 16 Z" stroke="#66B2E2" stroke-width="2"/>
+                <circle cx="43" cy="36" r="7" fill="#FAF8F3"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid-4 anim d2">
+            <div class="card card--accent" style="padding:24px;">
+              <div class="stat-num stat-num--blue"><span class="ph">[X,XXX+]</span></div>
+              <div class="stat-label">Expected Footfall</div>
+              <p style="font-size:12.5px;margin-top:8px;" class="muted">Students, founders, mentors &amp; professionals</p>
+            </div>
+            <div class="card card--accent" style="padding:24px;">
+              <div class="stat-num"><span class="ph">[XXX+]</span></div>
+              <div class="stat-label">Colleges Represented</div>
+              <p style="font-size:12.5px;margin-top:8px;" class="muted">Pan-India campus participation</p>
+            </div>
+            <div class="card card--accent" style="padding:24px;">
+              <div class="stat-num stat-num--blue"><span class="ph">[XX+]</span></div>
+              <div class="stat-label">Speakers &amp; Investors</div>
+              <p style="font-size:12.5px;margin-top:8px;" class="muted">Founders, VCs, CXOs &amp; policymakers</p>
+            </div>
+            <div class="card card--accent" style="padding:24px;">
+              <div class="stat-num"><span class="ph">[XXX+]</span></div>
+              <div class="stat-label">Startups Participating</div>
+              <p style="font-size:12.5px;margin-top:8px;" class="muted">Pitching, exhibiting &amp; hiring</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Event at a Glance</span></div>
+          <div class="slide-num">06 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 07: PAST EDITIONS' IMPACT ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="07. Past Editions' Impact">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Track Record</div>
+            <h2 class="slide-title">Past Editions’ Impact</h2>
+          </div>
+          <p class="slide-subtitle">Proven execution, growing ecosystem reach, and lasting partner value.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:16px;">
+          <!-- Metrics Row -->
+          <div class="grid-4 anim d1">
+            <div class="card" style="padding:14px 18px;">
+              <div class="stat-num" style="font-size:32px;"><span class="ph">[X,XXX+]</span></div>
+              <div class="stat-label">Past Attendance</div>
+            </div>
+            <div class="card" style="padding:14px 18px;">
+              <div class="stat-num stat-num--blue" style="font-size:32px;"><span class="ph">[XXXK+]</span></div>
+              <div class="stat-label">Digital Reach</div>
+            </div>
+            <div class="card" style="padding:14px 18px;">
+              <div class="stat-num" style="font-size:32px;"><span class="ph">[XX+]</span></div>
+              <div class="stat-label">Media Mentions</div>
+            </div>
+            <div class="card" style="padding:14px 18px;">
+              <div class="stat-num stat-num--blue" style="font-size:32px;"><span class="ph">[₹XX L+]</span></div>
+              <div class="stat-label">Grants / Prize Pool</div>
+            </div>
+          </div>
+
+          <div class="grid-2 anim d2" style="grid-template-columns:1.15fr 0.85fr;flex:1;">
+            <!-- Photo Grid Placeholder -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;">
+              <div class="photo-box"><span class="ph">[PHOTO 1: MAIN STAGE KEYNOTE]</span></div>
+              <div class="photo-box"><span class="ph">[PHOTO 2: PACKED AUDIENCE]</span></div>
+              <div class="photo-box"><span class="ph">[PHOTO 3: STARTUP EXPO STALLS]</span></div>
+              <div class="photo-box"><span class="ph">[PHOTO 4: PITCHING &amp; AWARDS]</span></div>
+            </div>
+
+            <!-- Testimonials & Past Sponsors -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card card--dark" style="padding:18px;">
+                <div style="font-family:var(--font-display);font-size:28px;color:#66B2E2;line-height:0.8;">“</div>
+                <p style="font-size:13px;line-height:1.55;margin:6px 0 10px;color:#E2E8F0;">
+                  <span class="ph">[INSERT TESTIMONIAL QUOTE FROM PAST SPEAKER, INVESTOR, OR TITLE SPONSOR]</span>
+                </p>
+                <div style="font-size:11.5px;font-weight:700;color:#8FD0F8;">— <span class="ph">[NAME, DESIGNATION &amp; COMPANY]</span></div>
+              </div>
+
+              <div class="card" style="flex:1;padding:16px;">
+                <div class="eyebrow" style="margin-bottom:10px;">Past Sponsors &amp; Partners</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 1]</span></div>
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 2]</span></div>
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 3]</span></div>
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 4]</span></div>
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 5]</span></div>
+                  <div class="photo-box" style="padding:10px;"><span class="ph">[LOGO 6]</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Past Editions’ Impact</span></div>
+          <div class="slide-num">07 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 08: FLAGSHIP EVENTS & SEGMENTS ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="08. Flagship Events & Segments">
+        <div class="slide-header" style="margin-bottom:16px;padding-bottom:10px;">
+          <div>
+            <div class="eyebrow">Summit Architecture</div>
+            <h2 class="slide-title" style="font-size:32px;">Flagship Events &amp; Segments</h2>
+          </div>
+          <p class="slide-subtitle">Ten curated pillars designed for inspiration, capital access, hands-on building, and campus energy.</p>
+        </div>
+
+        <div class="slide-inner" style="justify-content:center;">
+          <div class="grid-5 anim d1" style="gap:12px;">
+            <!-- 1 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Keynotes &amp; Fireside Chats</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Unfiltered Day-One stories from unicorn founders &amp; industry pioneers.</p>
+            </div>
+            <!-- 2 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Panel Discussions</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Cross-sector debates on AI, deep-tech, fintech, &amp; building from India.</p>
+            </div>
+            <!-- 3 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Startup Pitch &amp; B-Plan</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">High-stakes flagship pitching competition with <span class="ph">[₹XX L]</span> prize &amp; grant pool.</p>
+            </div>
+            <!-- 4 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Startup Expo &amp; Exhibition</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted"><span class="ph">[XX+]</span> emerging startups showcasing live products, demos &amp; hiring.</p>
+            </div>
+            <!-- 5 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Investor Connect Roundtable</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Curated 1-on-1 speed-dating and closed-door deal rooms with VCs &amp; angels.</p>
+            </div>
+            <!-- 6 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Workshops &amp; Masterclasses</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Tactical zero-to-one sessions on GTM, product design, fundraising &amp; growth.</p>
+            </div>
+            <!-- 7 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Hackathon &amp; Case Challenges</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Intense 24-hr buildathons, ideathons &amp; corporate case-study sprints.</p>
+            </div>
+            <!-- 8 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Founders’ Lounge &amp; Networking</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Dedicated VIP mixers connecting speakers, sponsors, mentors &amp; founders.</p>
+            </div>
+            <!-- 9 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Student Showcase &amp; Flea Bazaar</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Vibrant campus market for student-led D2C brands, prototypes &amp; indie creators.</p>
+            </div>
+            <!-- 10 -->
+            <div class="card card--accent" style="padding:14px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2473A8" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <h4 style="font-size:13.5px;color:var(--ink-primary);margin:8px 0 4px;">Fun, Gaming &amp; After-Hours</h4>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Esports arenas, interactive brand zones, stand-up comedy &amp; cultural nights.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Flagship Events &amp; Segments</span></div>
+          <div class="slide-num">08 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 09: SPEAKERS & JUDGES ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="09. Speakers & Judges">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Thought Leadership</div>
+            <h2 class="slide-title">Speakers &amp; Jury</h2>
+          </div>
+          <p class="slide-subtitle">Founders, operators, and investors sharing raw playbooks from zero to scale.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:18px;">
+          <div class="grid-4 anim d1">
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="photo-box" style="height:148px;margin-bottom:10px;"><span class="ph">[SPEAKER PHOTO 1]</span></div>
+              <div style="font-weight:700;color:var(--ink-primary);font-size:14px;"><span class="ph">[SPEAKER NAME 1]</span></div>
+              <div style="font-size:12px;margin-top:3px;" class="muted"><span class="ph">[Designation, Company]</span></div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="photo-box" style="height:148px;margin-bottom:10px;"><span class="ph">[SPEAKER PHOTO 2]</span></div>
+              <div style="font-weight:700;color:var(--ink-primary);font-size:14px;"><span class="ph">[SPEAKER NAME 2]</span></div>
+              <div style="font-size:12px;margin-top:3px;" class="muted"><span class="ph">[Designation, Company]</span></div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="photo-box" style="height:148px;margin-bottom:10px;"><span class="ph">[SPEAKER PHOTO 3]</span></div>
+              <div style="font-weight:700;color:var(--ink-primary);font-size:14px;"><span class="ph">[SPEAKER NAME 3]</span></div>
+              <div style="font-size:12px;margin-top:3px;" class="muted"><span class="ph">[Designation, Company]</span></div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center;">
+              <div class="photo-box" style="height:148px;margin-bottom:10px;"><span class="ph">[SPEAKER PHOTO 4]</span></div>
+              <div style="font-weight:700;color:var(--ink-primary);font-size:14px;"><span class="ph">[SPEAKER NAME 4]</span></div>
+              <div style="font-size:12px;margin-top:3px;" class="muted"><span class="ph">[Designation, Company]</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2 anim d2" style="grid-template-columns:1.25fr 0.75fr;flex:1;">
+            <div class="card" style="padding:18px;">
+              <div class="eyebrow" style="margin-bottom:10px;">Past Speakers &amp; Jury Roster</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;">
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 1]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 2]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 3]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 4]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 5]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+                <div style="padding:8px;background:var(--bg-warm);border-radius:4px;"><strong><span class="ph">[PAST SPEAKER 6]</span></strong><br/><span class="muted"><span class="ph">[Role / Org]</span></span></div>
+              </div>
+            </div>
+            <div class="card card--dark" style="padding:20px;display:flex;flex-direction:column;justify-content:center;">
+              <span class="pill" style="background:rgba(102,178,226,0.18);color:#8FD0F8;align-self:flex-start;">Speaker Invitation</span>
+              <h4 style="font-family:var(--font-display);font-size:20px;margin:10px 0 8px;">Share Your Day-One Story</h4>
+              <p style="font-size:12.5px;color:#B8C4D0;line-height:1.55;">
+                Speaker &amp; jury slots are open for founders, VCs, and senior operators—plus exclusive keynote/panel seats for Title &amp; Powered-By partners.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Speakers &amp; Jury</span></div>
+          <div class="slide-num">09 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 10: SCHEDULE ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="10. Summit Schedule">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Programming Blueprint</div>
+            <h2 class="slide-title">Schedule &amp; Parallel Tracks</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="pill pill--dark">Main Stage</span>
+            <span class="pill">Pitch &amp; Investor Track</span>
+            <span class="pill" style="background:rgba(31,38,46,0.08);color:var(--ink-primary);">Workshops &amp; Expo</span>
+          </div>
+        </div>
+
+        <div class="slide-inner">
+          <div class="grid-3 anim d1" style="flex:1;">
+            <!-- Day 1 -->
+            <div class="card card--accent" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);">Day 01</h3>
+                <span class="ph">[DATE 1]</span>
+              </div>
+              <div class="arch-rule" style="margin:4px 0;"></div>
+              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:10px;">
+                <div><strong style="color:var(--accent-cobalt);">[09:30 AM]</strong> • Registration &amp; Expo Opening</div>
+                <div><strong style="color:var(--accent-cobalt);">[11:00 AM]</strong> • Opening Keynote: <em>Starting at Zero</em></div>
+                <div><strong style="color:var(--accent-cobalt);">[02:00 PM]</strong> • Parallel: Hackathon Kickoff / Workshop 1</div>
+                <div><strong style="color:var(--accent-cobalt);">[04:30 PM]</strong> • Panel: Deep-Tech &amp; Campus Ventures</div>
+                <div><strong style="color:var(--accent-cobalt);">[07:00 PM]</strong> • Founders’ Mixer &amp; Cultural Night</div>
+              </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="card card--accent" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);">Day 02</h3>
+                <span class="ph">[DATE 2]</span>
+              </div>
+              <div class="arch-rule" style="margin:4px 0;"></div>
+              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:10px;">
+                <div><strong style="color:var(--accent-cobalt);">[10:00 AM]</strong> • Startup Pitch Semi-Finals &amp; Investor 1:1s</div>
+                <div><strong style="color:var(--accent-cobalt);">[12:00 PM]</strong> • Fireside Chat &amp; Sponsored Track</div>
+                <div><strong style="color:var(--accent-cobalt);">[02:30 PM]</strong> • Masterclasses / Case Study Finals</div>
+                <div><strong style="color:var(--accent-cobalt);">[05:00 PM]</strong> • Flea Bazaar &amp; Engagement Zones Peak</div>
+                <div><strong style="color:var(--accent-cobalt);">[07:30 PM]</strong> • After-Hours Comedy / Concert</div>
+              </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="card card--accent" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);">Day 03 <span style="font-size:12px;font-family:var(--font-body);color:var(--ink-muted);">[Optional]</span></h3>
+                <span class="ph">[DATE 3]</span>
+              </div>
+              <div class="arch-rule" style="margin:4px 0;"></div>
+              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:10px;">
+                <div><strong style="color:var(--accent-cobalt);">[10:00 AM]</strong> • Hackathon Demo Day &amp; Jury Review</div>
+                <div><strong style="color:var(--accent-cobalt);">[12:30 PM]</strong> • Grand Pitch Finale on Main Stage</div>
+                <div><strong style="color:var(--accent-cobalt);">[03:00 PM]</strong> • Investor Roundtable Closing &amp; Awards</div>
+                <div><strong style="color:var(--accent-cobalt);">[05:00 PM]</strong> • Closing Keynote &amp; Vote of Thanks</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:11.5px;margin-top:12px;" class="muted">Note: <span class="ph">[TIMINGS AND PARALLEL TRACK ROOMS SUBJECT TO FINALIZATION WITH PARTNERS]</span></p>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Schedule &amp; Parallel Tracks</span></div>
+          <div class="slide-num">10 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 11: VENUE & EXPERIENCE DESIGN ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="11. Venue & Experience Design">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Spatial Branding</div>
+            <h2 class="slide-title">Venue &amp; Experience Design</h2>
+          </div>
+          <p class="slide-subtitle">High-visibility architectural touchpoints turning the campus into an immersive Origin blueprint.</p>
+        </div>
+
+        <div class="slide-inner">
+          <div class="grid-2 anim d1" style="grid-template-columns:1.15fr 0.85fr;flex:1;">
+            <!-- Architectural Floor Plan SVG -->
+            <div class="card" style="padding:18px;display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="eyebrow">Floor Plan Blueprint</span>
+                <span class="ph">[VENUE FLOOR PLAN / MAP PLACEHOLDER]</span>
+              </div>
+              <svg viewBox="0 0 600 340" style="width:100%;flex:1;background:var(--bg-parchment);border:1px solid var(--rule-line);border-radius:4px;" fill="none">
+                <!-- Grid -->
+                <rect width="600" height="340" stroke="#DCD4C5" stroke-width="1"/>
+                <!-- Entry Arch -->
+                <rect x="20" y="130" width="56" height="80" fill="#1F262E" rx="3"/>
+                <text x="48" y="166" text-anchor="middle" fill="#FAF8F3" font-size="9" font-weight="700">ENTRY</text>
+                <text x="48" y="179" text-anchor="middle" fill="#66B2E2" font-size="9" font-weight="700">ARCH</text>
+                <!-- Photo Booth & Origin Installation -->
+                <rect x="96" y="30" width="130" height="65" fill="rgba(36,115,168,0.12)" stroke="#2473A8" stroke-dasharray="3 3" rx="4"/>
+                <text x="161" y="59" text-anchor="middle" fill="#18537B" font-size="10" font-weight="700">ORIGIN INSTALLATION</text>
+                <text x="161" y="74" text-anchor="middle" fill="#3B424A" font-size="9">&amp; Photo Booths</text>
+                <!-- Main Arena & LED Walls -->
+                <rect x="248" y="26" width="210" height="150" fill="#182028" rx="4"/>
+                <rect x="278" y="36" width="150" height="14" fill="#2473A8" rx="2"/>
+                <text x="353" y="46" text-anchor="middle" fill="#FAF8F3" font-size="8.5" font-weight="700">MAIN STAGE + LED WALL</text>
+                <text x="353" y="108" text-anchor="middle" fill="#FAF8F3" font-size="12" font-weight="700">MAIN ARENA</text>
+                <text x="353" y="124" text-anchor="middle" fill="#8FD0F8" font-size="9">Keynotes • Panels • Grand Finale</text>
+                <!-- Expo Hall & Branding Zones -->
+                <rect x="96" y="196" width="230" height="118" fill="rgba(255,253,249,0.9)" stroke="#1F262E" stroke-width="1.5" rx="4"/>
+                <text x="211" y="220" text-anchor="middle" fill="#1F262E" font-size="11" font-weight="700">EXPO LAYOUT &amp; BRANDING ZONES</text>
+                <rect x="112" y="236" width="44" height="28" fill="rgba(36,115,168,0.15)" stroke="#2473A8"/>
+                <rect x="164" y="236" width="44" height="28" fill="rgba(36,115,168,0.15)" stroke="#2473A8"/>
+                <rect x="216" y="236" width="44" height="28" fill="rgba(36,115,168,0.15)" stroke="#2473A8"/>
+                <rect x="268" y="236" width="44" height="28" fill="rgba(36,115,168,0.15)" stroke="#2473A8"/>
+                <text x="211" y="294" text-anchor="middle" fill="#6C747D" font-size="9">Sponsor Kiosks • Startup Stalls • Demos</text>
+                <!-- Founders Lounge & Gaming/Flea Zone -->
+                <rect x="346" y="196" width="232" height="54" fill="rgba(36,115,168,0.09)" stroke="#2473A8" rx="4"/>
+                <text x="462" y="226" text-anchor="middle" fill="#18537B" font-size="10.5" font-weight="700">FOUNDERS’ LOUNGE &amp; DEAL ROOMS</text>
+                <rect x="346" y="260" width="232" height="54" fill="rgba(203,195,180,0.28)" stroke="#9B9384" rx="4"/>
+                <text x="462" y="290" text-anchor="middle" fill="#1F262E" font-size="10.5" font-weight="700">FLEA BAZAAR &amp; ENGAGEMENT ZONE</text>
+                <!-- VIP / Media -->
+                <rect x="476" y="26" width="102" height="150" fill="rgba(255,253,249,0.9)" stroke="#9B9384" rx="4"/>
+                <text x="527" y="95" text-anchor="middle" fill="#1F262E" font-size="10" font-weight="700">WORKSHOPS</text>
+                <text x="527" y="110" text-anchor="middle" fill="#6C747D" font-size="9">&amp; Media Desk</text>
+              </svg>
+            </div>
+
+            <!-- Experience Touchpoints -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card" style="padding:16px;">
+                <h4 style="font-size:14px;color:var(--accent-cobalt);margin-bottom:6px;">Stage Design &amp; LED Walls</h4>
+                <p style="font-size:12.5px;line-height:1.5;">Wide-format central LED wall framing the Origin compass-and-grid aesthetic with uninterrupted Title &amp; Powered-By logo lockups.</p>
+              </div>
+              <div class="card" style="padding:16px;">
+                <h4 style="font-size:14px;color:var(--accent-cobalt);margin-bottom:6px;">Entry Arch &amp; Themed Installations</h4>
+                <p style="font-size:12.5px;line-height:1.5;">Monumental “[0,0] Origin” gateway arch, interactive “Write Your Day-One Goal” canvas wall, and shareable photo booths.</p>
+              </div>
+              <div class="card" style="padding:16px;">
+                <h4 style="font-size:14px;color:var(--accent-cobalt);margin-bottom:6px;">Expo &amp; High-Footfall Branding Zones</h4>
+                <p style="font-size:12.5px;line-height:1.5;">Strategic stall corridors ensuring 100% attendee flow past sponsor kiosks, product demo pods, and activation zones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Venue &amp; Experience Design</span></div>
+          <div class="slide-num">11 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 12: AUDIENCE PROFILE ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="12. Audience Profile">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Who You Reach</div>
+            <h2 class="slide-title">Audience Profile &amp; Demographics</h2>
+          </div>
+          <p class="slide-subtitle">A concentrated, high-intent audience of builders, early adopters, and decision-makers.</p>
+        </div>
+
+        <div class="slide-inner">
+          <div class="grid-2 anim d1" style="grid-template-columns:0.95fr 1.05fr;flex:1;align-items:center;">
+            <!-- Inline SVG Donut Chart -->
+            <div class="card" style="display:flex;align-items:center;gap:24px;padding:24px;">
+              <svg width="200" height="200" viewBox="0 0 200 200" style="flex-shrink:0;">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#EAE3D5" stroke-width="26"/>
+                <!-- Segments (placeholder proportions) -->
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#2473A8" stroke-width="26" stroke-dasharray="220 440" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#1F262E" stroke-width="26" stroke-dasharray="105 440" stroke-dashoffset="-220" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#66B2E2" stroke-width="26" stroke-dasharray="65 440" stroke-dashoffset="-325" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#9B9384" stroke-width="26" stroke-dasharray="50 440" stroke-dashoffset="-390" transform="rotate(-90 100 100)"/>
+                <text x="100" y="96" text-anchor="middle" font-family="Playfair Display" font-size="22" font-weight="700" fill="#1F262E"><span class="ph">[X,XXX+]</span></text>
+                <text x="100" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#6C747D" letter-spacing="1">ATTENDEES</text>
+              </svg>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;width:100%;">
+                <div style="display:flex;justify-content:space-between;"><span><i style="display:inline-block;width:10px;height:10px;background:#2473A8;border-radius:2px;margin-right:6px;"></i>Students &amp; Aspiring Founders</span><strong><span class="ph">[XX%]</span></strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><i style="display:inline-block;width:10px;height:10px;background:#1F262E;border-radius:2px;margin-right:6px;"></i>Startup Founders &amp; Operators</span><strong><span class="ph">[XX%]</span></strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><i style="display:inline-block;width:10px;height:10px;background:#66B2E2;border-radius:2px;margin-right:6px;"></i>Investors &amp; Mentors</span><strong><span class="ph">[XX%]</span></strong></div>
+                <div style="display:flex;justify-content:space-between;"><span><i style="display:inline-block;width:10px;height:10px;background:#9B9384;border-radius:2px;margin-right:6px;"></i>Corporates &amp; Academia</span><strong><span class="ph">[XX%]</span></strong></div>
+              </div>
+            </div>
+
+            <!-- Segment Highlights -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>Age Bracket &amp; Digital Natives</strong><span class="ph">[18–26 yrs: XX% | 27+: XX%]</span></div>
+                <div style="height:8px;background:#EAE3D5;border-radius:4px;overflow:hidden;"><div style="width:74%;height:100%;background:var(--accent-cobalt);"></div></div>
+              </div>
+              <div class="card" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>Geographic Split</strong><span class="ph">[Telangana/AP: XX% | Pan-India: XX%]</span></div>
+                <div style="height:8px;background:#EAE3D5;border-radius:4px;overflow:hidden;"><div style="width:62%;height:100%;background:var(--ink-primary);"></div></div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="card" style="padding:14px;">
+                  <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Tech &amp; Product Builders</div>
+                  <p style="font-size:12px;margin-top:4px;" class="muted">IITs, NITs, IIITs &amp; premier B-schools seeking tools, roles &amp; capital.</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                  <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Decision Makers</div>
+                  <p style="font-size:12px;margin-top:4px;" class="muted">Angel syndicates, early-stage VCs, &amp; corporate innovation leads.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Audience Profile</span></div>
+          <div class="slide-num">12 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 13: MARKETING & OUTREACH PLAN ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="13. Marketing & Outreach Plan">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">360° Amplification</div>
+            <h2 class="slide-title">Marketing &amp; Outreach Plan</h2>
+          </div>
+          <p class="slide-subtitle">Sustained pre-event momentum, campus virality, and high-retention post-event storytelling.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:16px;">
+          <!-- Expected Reach Banner -->
+          <div class="card card--dark anim d1" style="padding:16px 24px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11px;letter-spacing:0.16em;color:#66B2E2;text-transform:uppercase;font-weight:700;">Projected Campaign Impact</div>
+              <div style="font-family:var(--font-display);font-size:26px;margin-top:2px;"><span class="ph">[X.X MILLION+]</span> Expected Total Impressions</div>
+            </div>
+            <div style="display:flex;gap:28px;text-align:right;">
+              <div><div style="font-size:22px;font-weight:700;color:#FAF8F3;"><span class="ph">[XXX+]</span></div><div style="font-size:11px;color:#A2AFBD;">Campus Ambassadors</div></div>
+              <div><div style="font-size:22px;font-weight:700;color:#8FD0F8;"><span class="ph">[XX+]</span></div><div style="font-size:11px;color:#A2AFBD;">College &amp; Media Tie-Ups</div></div>
+              <div><div style="font-size:22px;font-weight:700;color:#FAF8F3;"><span class="ph">[XX,XXX+]</span></div><div style="font-size:11px;color:#A2AFBD;">Newsletter Subscribers</div></div>
+            </div>
+          </div>
+
+          <div class="grid-3 anim d2" style="flex:1;">
+            <div class="card card--accent" style="padding:18px;">
+              <span class="pill">Digital &amp; Content</span>
+              <ul style="margin-top:12px;padding-left:16px;font-size:12.5px;line-height:1.8;">
+                <li><strong>Pre-Event Teasers:</strong> Theme trailers, speaker countdowns &amp; Origin origin-story reels.</li>
+                <li><strong>Social Media:</strong> Instagram, LinkedIn, X &amp; YouTube Shorts high-frequency drops.</li>
+                <li><strong>Email Campaigns:</strong> Segmented blasts to founders, alumni &amp; past registrants.</li>
+                <li><strong>Post-Event Content:</strong> Aftermovies, keynote clips &amp; impact recaps.</li>
+              </ul>
+            </div>
+            <div class="card card--accent" style="padding:18px;">
+              <span class="pill">Grassroots &amp; Campus</span>
+              <ul style="margin-top:12px;padding-left:16px;font-size:12.5px;line-height:1.8;">
+                <li><strong>Campus Ambassadors:</strong> <span class="ph">[XXX+]</span> reps driving referrals across <span class="ph">[XX+]</span> cities.</li>
+                <li><strong>College Tie-Ups:</strong> Direct partnerships with E-Cells, coding &amp; design clubs.</li>
+                <li><strong>Offline Drives:</strong> Posters, standees &amp; classroom promos across Hyderabad hubs.</li>
+              </ul>
+            </div>
+            <div class="card card--accent" style="padding:18px;">
+              <span class="pill">Press &amp; Communities</span>
+              <ul style="margin-top:12px;padding-left:16px;font-size:12.5px;line-height:1.8;">
+                <li><strong>Press &amp; Media Partners:</strong> Startup publications, regional dailies &amp; tech portals.</li>
+                <li><strong>Influencer Partners:</strong> Creator collaborations &amp; live campus coverage.</li>
+                <li><strong>Community Partners:</strong> Founder collectives, incubators &amp; developer networks.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Marketing &amp; Outreach Plan</span></div>
+          <div class="slide-num">13 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 14: SPONSORSHIP TIERS ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="14. Sponsorship Tiers">
+        <div class="slide-header" style="margin-bottom:16px;padding-bottom:10px;">
+          <div>
+            <div class="eyebrow">Partnership Architecture</div>
+            <h2 class="slide-title" style="font-size:32px;">Sponsorship Tiers</h2>
+          </div>
+          <p class="slide-subtitle">Flexible tiers engineered for category ownership, lead generation, and campus brand affinity.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:14px;">
+          <!-- Primary Tiers -->
+          <div class="grid-3 anim d1" style="gap:16px;">
+            <div class="card card--dark" style="padding:18px;border-top:4px solid #66B2E2;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill" style="background:rgba(102,178,226,0.2);color:#8FD0F8;">Flagship</span>
+                <span style="font-size:11px;color:#A2AFBD;">Exclusive (1 Slot)</span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;margin:8px 0 4px;">Title Sponsor</h3>
+              <div style="font-size:20px;font-weight:700;color:#66B2E2;margin-bottom:8px;"><span class="ph">[₹X,XX,XXX]</span></div>
+              <p style="font-size:12px;color:#CBD5E1;line-height:1.5;">
+                “[Brand] presents ORIGIN” co-branding across all assets, main stage keynote, premier booth, VIP jury seat &amp; full lead access.
+              </p>
+            </div>
+
+            <div class="card card--accent" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">Tier 2</span>
+                <span style="font-size:11px;" class="muted"><span class="ph">[1–2 Slots]</span></span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);margin:8px 0 4px;">Powered-By Sponsor</h3>
+              <div style="font-size:20px;font-weight:700;color:var(--accent-cobalt);margin-bottom:8px;"><span class="ph">[₹X,XX,XXX]</span></div>
+              <p style="font-size:12px;line-height:1.5;" class="muted">
+                “Powered by [Brand]” lockup, flagship event naming rights, panel/workshop slot, prime stall &amp; digital spotlight.
+              </p>
+            </div>
+
+            <div class="card card--accent" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">Tier 3</span>
+                <span style="font-size:11px;" class="muted"><span class="ph">[3–4 Slots]</span></span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);margin:8px 0 4px;">Associate Sponsor</h3>
+              <div style="font-size:20px;font-weight:700;color:var(--accent-cobalt);margin-bottom:8px;"><span class="ph">[₹X,XX,XXX]</span></div>
+              <p style="font-size:12px;line-height:1.5;" class="muted">
+                Co-branding on backdrops, entry arch &amp; merch, expo kiosk, sampling/product demos &amp; social/newsletter features.
+              </p>
+            </div>
+          </div>
+
+          <!-- Category & Specialized Partners -->
+          <div class="grid-5 anim d2" style="gap:12px;flex:1;">
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Category / Track</div>
+              <div style="font-size:11px;font-weight:600;margin:4px 0 6px;"><span class="ph">[₹XX,XXX+]</span></div>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Own vertical tracks: Fintech, Tech/Cloud, Gaming, F&amp;B, or Education.</p>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Gifting / Merch</div>
+              <div style="font-size:11px;font-weight:600;margin:4px 0 6px;"><span class="ph">[Custom / Barter]</span></div>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Co-branded kits, speaker mementos, tees, badges &amp; goodie bags.</p>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Media / Digital</div>
+              <div style="font-size:11px;font-weight:600;margin:4px 0 6px;"><span class="ph">[Coverage Exchange]</span></div>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Pre/post editorial press, exclusive founder interviews &amp; media desk.</p>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">Community Partners</div>
+              <div style="font-size:11px;font-weight:600;margin:4px 0 6px;"><span class="ph">[Outreach Exchange]</span></div>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Cross-promotion with incubators, dev clubs &amp; startup collectives.</p>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:var(--accent-cobalt);">In-Kind Partners</div>
+              <div style="font-size:11px;font-weight:600;margin:4px 0 6px;"><span class="ph">[Product / Credits]</span></div>
+              <p style="font-size:11.5px;line-height:1.45;" class="muted">Cloud credits, SaaS tools, beverages, travel, printing &amp; equipment.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Sponsorship Tiers</span></div>
+          <div class="slide-num">14 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 15: DELIVERABLES MATRIX ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="15. Brand Visibility Deliverables">
+        <div class="slide-header" style="margin-bottom:12px;padding-bottom:8px;">
+          <div>
+            <div class="eyebrow">Tangible Rights</div>
+            <h2 class="slide-title" style="font-size:28px;">Brand Visibility Deliverables per Tier</h2>
+          </div>
+          <p class="slide-subtitle">Comprehensive 17-point asset allocation across physical, experiential, and digital channels.</p>
+        </div>
+
+        <div class="slide-inner anim d1">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width:32%;">Visibility &amp; Engagement Deliverable</th>
+                <th>Title</th>
+                <th>Powered-By</th>
+                <th>Associate</th>
+                <th>Category / Track</th>
+                <th>Gifting / Media / In-Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Logo on Stage Backdrop &amp; LED Walls</strong></td><td class="check">✓ Prime</td><td class="check">✓ Large</td><td class="check">✓</td><td class="check">✓ Track</td><td class="dash">—</td></tr>
+              <tr><td><strong>Standees &amp; Campus Banners</strong></td><td class="check">✓ All Zones</td><td class="check">✓ Key Zones</td><td class="check">✓</td><td class="check">✓ Zone</td><td class="check">✓ Select</td></tr>
+              <tr><td><strong>Main Entry Arch Branding</strong></td><td class="check">✓ Hero</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td><strong>Wristbands, ID Cards &amp; Lanyards</strong></td><td class="check">✓ Exclusive</td><td class="check">✓ Co-Brand</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td><strong>Kiosk or Expo Stall Space</strong></td><td class="check">✓ Double Prime</td><td class="check">✓ Prime</td><td class="check">✓ Standard</td><td class="check">✓ Standard</td><td class="ph">[Optional]</td></tr>
+              <tr><td><strong>Naming Rights to an Event or Zone</strong></td><td class="check">✓ Summit</td><td class="check">✓ Flagship</td><td class="dash">—</td><td class="check">✓ Track/Zone</td><td class="dash">—</td></tr>
+              <tr><td><strong>Main Stage Speaker / Keynote Slot</strong></td><td class="check">✓ Keynote</td><td class="check">✓ Panel</td><td class="dash">—</td><td class="ph">[Jury/Panel]</td><td class="dash">—</td></tr>
+              <tr><td><strong>Dedicated Workshop / Masterclass Slot</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Track</td><td class="dash">—</td></tr>
+              <tr><td><strong>Social Media Shoutouts &amp; Reels</strong></td><td class="check">✓ Dedicated</td><td class="check">✓ Dedicated</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td><strong>Official Website &amp; Summit App Placement</strong></td><td class="check">✓ Top Tier</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td><strong>Email &amp; Newsletter Mentions</strong></td><td class="check">✓ Header</td><td class="check">✓ Feature</td><td class="check">✓</td><td class="check">✓</td><td class="ph">[Select]</td></tr>
+              <tr><td><strong>Official Certificates Branding</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Track</td><td class="dash">—</td></tr>
+              <tr><td><strong>Goodie Bags &amp; Official Merch</strong></td><td class="check">✓ All Kits</td><td class="check">✓</td><td class="check">✓ Inserts</td><td class="check">✓ Inserts</td><td class="check">✓ Gifting</td></tr>
+              <tr><td><strong>On-Ground Brand Activations</strong></td><td class="check">✓ Priority</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Zone</td><td class="ph">[Custom]</td></tr>
+              <tr><td><strong>Product Sampling &amp; Live Demos</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ F&amp;B/Merch</td></tr>
+              <tr><td><strong>Lead Generation &amp; Opt-In Database Access</strong></td><td class="check">✓ Full Opt-In</td><td class="check">✓ Opt-In</td><td class="check">✓ Track Opt-In</td><td class="check">✓ Track Opt-In</td><td class="dash">—</td></tr>
+              <tr><td><strong>Post-Event Impact &amp; ROI Report</strong></td><td class="check">✓ Detailed</td><td class="check">✓ Detailed</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Summary</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Brand Visibility Deliverables</span></div>
+          <div class="slide-num">15 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 16: WHY PARTNER WITH US (ROI) ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="16. Why Partner With Us (ROI)">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Strategic Value</div>
+            <h2 class="slide-title">Why Partner With Us: Partner ROI</h2>
+          </div>
+          <p class="slide-subtitle">Measurable brand equity, pipeline growth, and deep campus credibility at IIT Hyderabad.</p>
+        </div>
+
+        <div class="slide-inner">
+          <div class="grid-3 anim d1" style="flex:1;">
+            <div class="card card--accent">
+              <div class="eyebrow" style="margin-bottom:8px;">01 / Brand Exposure</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin-bottom:8px;">Omnichannel Recall</h3>
+              <p style="font-size:13px;line-height:1.55;">High-frequency visibility across <span class="ph">[X,XXX+]</span> on-ground attendees and <span class="ph">[X.XM+]</span> digital impressions throughout the campaign lifecycle.</p>
+            </div>
+            <div class="card card--accent">
+              <div class="eyebrow" style="margin-bottom:8px;">02 / Young Audience</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin-bottom:8px;">Gen-Z &amp; Early Adopters</h3>
+              <p style="font-size:13px;line-height:1.55;">Direct engagement with tech-savvy students, indie hackers, and emerging founders who shape consumer &amp; SaaS adoption.</p>
+            </div>
+            <div class="card card--accent">
+              <div class="eyebrow" style="margin-bottom:8px;">03 / Talent &amp; Hiring</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin-bottom:8px;">Campus Outreach &amp; Recruiting</h3>
+              <p style="font-size:13px;line-height:1.55;">Spot top IIT engineering, AI, and design talent firsthand via hackathons, case challenges, and on-spot resume booths.</p>
+            </div>
+            <div class="card card--accent">
+              <div class="eyebrow" style="margin-bottom:8px;">04 / Lead Generation</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin-bottom:8px;">Qualified B2B &amp; B2C Pipeline</h3>
+              <p style="font-size:13px;line-height:1.55;">Capture verified opt-in registrations, app downloads, developer signups, and startup leads via QR activations &amp; kiosks.</p>
+            </div>
+            <div class="card card--accent">
+              <div class="eyebrow" style="margin-bottom:8px;">05 / Content &amp; PR</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin-bottom:8px;">High-Authority Storytelling</h3>
+              <p style="font-size:13px;line-height:1.55;">Co-branded press releases, keynote video clips, and social reels associating your brand with IIT Hyderabad innovation.</p>
+            </div>
+            <div class="card card--dark">
+              <div class="eyebrow" style="color:#66B2E2;margin-bottom:8px;">06 / Ecosystem Goodwill</div>
+              <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:8px;">CSR &amp; Founder Impact</h3>
+              <p style="font-size:13px;line-height:1.55;color:#CBD5E1;">Back student builders at Day Zero—building authentic goodwill with India’s next generation of deep-tech founders.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Why Partner With Us (ROI)</span></div>
+          <div class="slide-num">16 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 17: ACTIVATION IDEAS ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="17. Custom Activation Ideas">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Experiential Marketing</div>
+            <h2 class="slide-title">Custom Brand Activation Ideas</h2>
+          </div>
+          <p class="slide-subtitle">Turning passive logo placement into interactive, memorable experiences.</p>
+        </div>
+
+        <div class="slide-inner">
+          <div class="grid-3 anim d1" style="flex:1;">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">01 • Problem Solving</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin:10px 0 8px;">Custom Brand Challenges</h4>
+                <p style="font-size:13px;line-height:1.55;">Sponsor a 24-hour API hackathon or real-world business case study where teams build directly on your product.</p>
+              </div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt);font-weight:700;margin-top:12px;">Best for: Tech, AI, SaaS &amp; Fintech</div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">02 • Ownership</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin:10px 0 8px;">Sponsored Pitch Tracks</h4>
+                <p style="font-size:13px;line-height:1.55;">Curate and judge a dedicated sector award (e.g., “[Brand] Sustainability or AI Track”) with fast-track incubation/pilots.</p>
+              </div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt);font-weight:700;margin-top:12px;">Best for: VCs, Banks &amp; Enterprises</div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">03 • Crowd Magnet</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin:10px 0 8px;">Gamified Mini-Games</h4>
+                <p style="font-size:13px;line-height:1.55;">Spin-the-wheel merch drops, AR scavenger hunts across campus, or leaderboard arcade tournaments at your booth.</p>
+              </div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt);font-weight:700;margin-top:12px;">Best for: D2C, Gaming &amp; Telecom</div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">04 • Sensory &amp; Social</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin:10px 0 8px;">Pop-Up Experience Pods</h4>
+                <p style="font-size:13px;line-height:1.55;">Branded coffee bars, charging lounges, or creator podcast booths generating organic attendee reels all weekend.</p>
+              </div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt);font-weight:700;margin-top:12px;">Best for: F&amp;B, Lifestyle &amp; EdTech</div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill">05 • First-Look</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;color:var(--ink-primary);margin:10px 0 8px;">Live Product Launches</h4>
+                <p style="font-size:13px;line-height:1.55;">Unveil a new hardware device, beta app, or campus ambassador program on the Main Stage to instant early-adopter feedback.</p>
+              </div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt);font-weight:700;margin-top:12px;">Best for: Consumer Tech &amp; Mobility</div>
+            </div>
+
+            <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="pill" style="background:rgba(102,178,226,0.2);color:#8FD0F8;">06 • VIP Access</span>
+                <h4 style="font-family:var(--font-display);font-size:20px;margin:10px 0 8px;">Branded Founders’ Zone</h4>
+                <p style="font-size:13px;line-height:1.55;color:#CBD5E1;">Own the exclusive Speakers &amp; Investors Lounge—hosting private roundtables and high-trust coffee chats.</p>
+              </div>
+              <div style="font-size:11.5px;color:#8FD0F8;font-weight:700;margin-top:12px;">Best for: B2B, Legal, Cloud &amp; Wealth</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Activation Ideas</span></div>
+          <div class="slide-num">17 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 18: TIMELINE & MILESTONES ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="18. Timeline & Milestones">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Execution Roadmap</div>
+            <h2 class="slide-title">Timeline &amp; Milestones</h2>
+          </div>
+          <p class="slide-subtitle">Structured deliverables from partnership onboarding to post-event impact reporting.</p>
+        </div>
+
+        <div class="slide-inner" style="justify-content:center;">
+          <!-- Horizontal Progress Bar SVG -->
+          <div class="anim d1" style="margin-bottom:20px;">
+            <svg viewBox="0 0 1160 46" style="width:100%;height:46px;" fill="none">
+              <line x1="40" y1="23" x2="1120" y2="23" stroke="#CBC3B4" stroke-width="2" stroke-dasharray="6 4"/>
+              <circle cx="180" cy="23" r="12" fill="#2473A8"/>
+              <text x="180" y="27" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="700">1</text>
+              <circle cx="580" cy="23" r="12" fill="#1F262E"/>
+              <text x="580" y="27" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="700">2</text>
+              <circle cx="980" cy="23" r="12" fill="#2473A8"/>
+              <text x="980" y="27" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="700">3</text>
+            </svg>
+          </div>
+
+          <div class="grid-3 anim d2">
+            <div class="card card--accent" style="padding:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">Phase 01 • Pre-Event</span>
+                <span class="ph">[T-8 to T-1 Weeks]</span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);margin:12px 0 10px;">Build &amp; Amplify</h3>
+              <ul style="padding-left:16px;font-size:13px;line-height:1.85;">
+                <li>MoU signing &amp; brand asset handover</li>
+                <li>Website, teaser &amp; social launch integration</li>
+                <li>Campus ambassador &amp; case challenge rollout</li>
+                <li>Speaker reveals, PR drops &amp; ticket promos</li>
+                <li>Stall, stage &amp; merch production sign-off</li>
+              </ul>
+            </div>
+
+            <div class="card card--dark" style="padding:22px;border-top:4px solid #66B2E2;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill" style="background:rgba(102,178,226,0.2);color:#8FD0F8;">Phase 02 • Event Days</span>
+                <span class="ph">[DD–DD MONTH]</span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;margin:12px 0 10px;">Live Execution</h3>
+              <ul style="padding-left:16px;font-size:13px;line-height:1.85;color:#CBD5E1;">
+                <li>Stage, LED, entry arch &amp; expo branding live</li>
+                <li>Keynotes, panels, jury &amp; workshops delivered</li>
+                <li>On-ground activations, sampling &amp; lead capture</li>
+                <li>VIP hospitality in Founders’ Lounge</li>
+                <li>Real-time social coverage &amp; press interviews</li>
+              </ul>
+            </div>
+
+            <div class="card card--accent" style="padding:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">Phase 03 • Post-Event</span>
+                <span class="ph">[T+1 to T+3 Weeks]</span>
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ink-primary);margin:12px 0 10px;">Report &amp; Sustain</h3>
+              <ul style="padding-left:16px;font-size:13px;line-height:1.85;">
+                <li>Opt-in participant &amp; lead database handover</li>
+                <li>Official aftermovie, photos &amp; session clips</li>
+                <li>Post-summit PR &amp; thank-you newsletters</li>
+                <li>Comprehensive ROI &amp; reach analytics deck</li>
+                <li>Year-round E-Cell IITH relationship review</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Timeline &amp; Milestones</span></div>
+          <div class="slide-num">18 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 19: TEAM ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="19. Organizing Team & Contacts">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Leadership</div>
+            <h2 class="slide-title">Team &amp; Point of Contacts</h2>
+          </div>
+          <p class="slide-subtitle">Dedicated student leaders and faculty advisors driving E-Summit 2026.</p>
+        </div>
+
+        <div class="slide-inner" style="gap:18px;">
+          <!-- Faculty Advisors & Core -->
+          <div class="grid-3 anim d1">
+            <div class="card card--accent" style="padding:18px;">
+              <div class="eyebrow" style="margin-bottom:8px;">Faculty Advisors</div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+                <div><strong><span class="ph">[PROF. ADVISOR NAME 1]</span></strong><br/><span class="muted"><span class="ph">[Faculty In-Charge, E-Cell IITH]</span></span></div>
+                <div><strong><span class="ph">[PROF. ADVISOR NAME 2]</span></strong><br/><span class="muted"><span class="ph">[Department / Role]</span></span></div>
+              </div>
+            </div>
+
+            <div class="card card--accent" style="padding:18px;grid-column:span 2;">
+              <div class="eyebrow" style="margin-bottom:8px;">Core Organizers — E-Cell IITH</div>
+              <div class="grid-3" style="gap:12px;font-size:13px;">
+                <div>
+                  <div class="photo-box" style="height:66px;margin-bottom:6px;"><span class="ph">[PHOTO]</span></div>
+                  <strong><span class="ph">[OVERALL HEAD NAME]</span></strong><br/>
+                  <span class="muted">Overall Coordinator</span><br/>
+                  <span class="ph">[+91 XXXXXXXXXX]</span>
+                </div>
+                <div>
+                  <div class="photo-box" style="height:66px;margin-bottom:6px;"><span class="ph">[PHOTO]</span></div>
+                  <strong><span class="ph">[SUMMIT HEAD NAME]</span></strong><br/>
+                  <span class="muted">E-Summit Convener</span><br/>
+                  <span class="ph">[+91 XXXXXXXXXX]</span>
+                </div>
+                <div>
+                  <div class="photo-box" style="height:66px;margin-bottom:6px;"><span class="ph">[PHOTO]</span></div>
+                  <strong><span class="ph">[EVENTS / PR HEAD]</span></strong><br/>
+                  <span class="muted">Events &amp; Outreach Lead</span><br/>
+                  <span class="ph">[+91 XXXXXXXXXX]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsorship Leads -->
+          <div class="card card--dark anim d2" style="padding:20px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div class="eyebrow" style="color:#66B2E2;margin-bottom:12px;">Sponsorship &amp; Corporate Relations Leads</div>
+            <div class="grid-3" style="gap:20px;">
+              <div style="border-left:2px solid #66B2E2;padding-left:14px;">
+                <div style="font-size:15px;font-weight:700;color:#FAF8F3;"><span class="ph">[SPONSORSHIP LEAD 1]</span></div>
+                <div style="font-size:12px;color:#A2AFBD;margin:3px 0;">Head of Corporate Relations</div>
+                <div style="font-size:12.5px;color:#8FD0F8;"><span class="ph">[email1@ecell.iith.ac.in]</span></div>
+                <div style="font-size:12.5px;color:#E2E8F0;"><span class="ph">[+91 XXXXXXXXXX]</span></div>
+              </div>
+              <div style="border-left:2px solid #66B2E2;padding-left:14px;">
+                <div style="font-size:15px;font-weight:700;color:#FAF8F3;"><span class="ph">[SPONSORSHIP LEAD 2]</span></div>
+                <div style="font-size:12px;color:#A2AFBD;margin:3px 0;">Partnerships &amp; Sponsorships Lead</div>
+                <div style="font-size:12.5px;color:#8FD0F8;"><span class="ph">[email2@ecell.iith.ac.in]</span></div>
+                <div style="font-size:12.5px;color:#E2E8F0;"><span class="ph">[+91 XXXXXXXXXX]</span></div>
+              </div>
+              <div style="border-left:2px solid #66B2E2;padding-left:14px;">
+                <div style="font-size:15px;font-weight:700;color:#FAF8F3;"><span class="ph">[SPONSORSHIP LEAD 3]</span></div>
+                <div style="font-size:12px;color:#A2AFBD;margin:3px 0;">Speaker &amp; Investor Relations</div>
+                <div style="font-size:12.5px;color:#8FD0F8;"><span class="ph">[email3@ecell.iith.ac.in]</span></div>
+                <div style="font-size:12.5px;color:#E2E8F0;"><span class="ph">[+91 XXXXXXXXXX]</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Team &amp; Contacts</span></div>
+          <div class="slide-num">19 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 20: CALL TO ACTION & CONTACT ==================== -->
+    <div class="slide-shell">
+      <section class="slide slide--dark" data-title="20. Call to Action & Contact">
+        <div class="slide-inner" style="justify-content:center;">
+          <div class="grid-2 anim d1" style="grid-template-columns:1.25fr 0.75fr;align-items:center;gap:40px;">
+            <div>
+              <div class="eyebrow">Partner With ORIGIN</div>
+              <h2 style="font-family:var(--font-display);font-size:46px;line-height:1.15;margin:14px 0 18px;">
+                Co-Create the Next Chapter<br/><span style="color:#66B2E2;font-style:italic;">From Ground Zero.</span>
+              </h2>
+              <p style="font-size:16px;color:#CBD5E1;line-height:1.65;margin-bottom:26px;">
+                Let’s tailor a high-ROI partnership, custom activation, or speaker engagement for E-Summit 2026 at IIT Hyderabad.
+              </p>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;">
+                <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:6px;">
+                  <div style="font-size:11px;color:#66B2E2;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;">Official Email</div>
+                  <div style="margin-top:4px;font-weight:600;"><span class="ph">[esummit@ecell.iith.ac.in]</span></div>
+                </div>
+                <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:6px;">
+                  <div style="font-size:11px;color:#66B2E2;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;">Direct Phone</div>
+                  <div style="margin-top:4px;font-weight:600;"><span class="ph">[+91 XXXXX XXXXX]</span></div>
+                </div>
+                <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:6px;">
+                  <div style="font-size:11px;color:#66B2E2;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;">Website</div>
+                  <div style="margin-top:4px;font-weight:600;"><span class="ph">[ecell.iith.ac.in / esummit]</span></div>
+                </div>
+                <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:6px;">
+                  <div style="font-size:11px;color:#66B2E2;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;">Social Handles</div>
+                  <div style="margin-top:4px;font-weight:600;"><span class="ph">[@ecell_iith | LinkedIn / IG / X]</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR Code & Deck Download Card -->
+            <div class="card" style="text-align:center;padding:28px;color:var(--ink-primary);">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-cobalt);margin-bottom:14px;">Scan for Deck &amp; Inquiry</div>
+              <!-- Architectural QR Placeholder SVG -->
+              <svg width="164" height="164" viewBox="0 0 120 120" style="margin:0 auto;display:block;border:2px solid #1F262E;padding:8px;background:#fff;border-radius:6px;" fill="#1F262E">
+                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#1F262E" stroke-width="4"/><rect x="16" y="16" width="12" height="12"/>
+                <rect x="84" y="8" width="28" height="28" fill="none" stroke="#1F262E" stroke-width="4"/><rect x="92" y="16" width="12" height="12"/>
+                <rect x="8" y="84" width="28" height="28" fill="none" stroke="#1F262E" stroke-width="4"/><rect x="16" y="92" width="12" height="12"/>
+                <rect x="46" y="12" width="8" height="8"/><rect x="60" y="12" width="12" height="8"/><rect x="46" y="28" width="16" height="8"/>
+                <rect x="12" y="48" width="12" height="8"/><rect x="32" y="48" width="8" height="16"/><rect x="48" y="48" width="24" height="24" fill="#2473A8"/>
+                <rect x="82" y="48" width="12" height="8"/><rect x="100" y="48" width="10" height="18"/><rect x="48" y="84" width="12" height="10"/>
+                <rect x="70" y="84" width="16" height="12"/><rect x="96" y="84" width="14" height="14"/><rect x="60" y="102" width="22" height="10"/>
+              </svg>
+              <div style="margin-top:14px;font-weight:700;font-size:13px;"><span class="ph">[INSERT QR / DECK LINK]</span></div>
+              <p style="font-size:11.5px;margin-top:4px;" class="muted">Download sponsorship brochure or schedule a 15-min call</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>Call to Action &amp; Contact</span></div>
+          <div class="slide-num">20 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ==================== SLIDE 21: THANK YOU ==================== -->
+    <div class="slide-shell">
+      <section class="slide" data-title="21. Thank You — ORIGIN">
+        <!-- Concentric Expansion Echoing Cover -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;" viewBox="0 0 1280 720" fill="none">
+          <circle cx="640" cy="340" r="120" stroke="#2473A8" stroke-opacity="0.14" stroke-width="1.2" />
+          <circle cx="640" cy="340" r="220" stroke="#2473A8" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="640" cy="340" r="340" stroke="#BDB4A4" stroke-opacity="0.32" stroke-width="1" />
+        </svg>
+
+        <svg class="bg-compass" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="82" stroke="#BDB5A6" stroke-width="1.5" />
+          <polygon points="100,8 114,86 100,100 86,86" fill="#B5AD9E" />
+          <polygon points="100,192 114,114 100,100 86,114" fill="#CFC7B8" />
+          <polygon points="8,100 86,86 100,100 86,114" fill="#CFC7B8" />
+          <polygon points="192,100 114,86 100,100 114,114" fill="#B5AD9E" />
+          <circle cx="100" cy="100" r="7" fill="#FAF8F3" stroke="#9B9384" stroke-width="2" />
+        </svg>
+
+        <div class="slide-inner" style="justify-content:center;align-items:center;text-align:center;">
+          <div class="anim d1" style="font-size:12.5px;font-weight:700;letter-spacing:0.28em;color:var(--accent-cobalt);text-transform:uppercase;margin-bottom:14px;">
+            THANK YOU
+          </div>
+          <h2 class="display-wordmark anim d2" style="font-size:88px;line-height:1;letter-spacing:0.2em;margin-right:-0.2em;">ORIGIN</h2>
+          <p class="anim d2" style="font-family:var(--font-display);font-style:italic;font-size:26px;color:var(--accent-cobalt);margin-top:12px;">
+            Every Giant Starts at Zero.
+          </p>
+
+          <div class="arch-rule anim d3" style="width:460px;margin:28px auto;"></div>
+
+          <p class="anim d3" style="font-size:15px;font-weight:600;color:var(--ink-primary);">
+            E-Cell &nbsp;|&nbsp; Indian Institute of Technology Hyderabad
+          </p>
+          <p class="anim d4" style="font-size:13px;margin-top:8px;" class="muted">
+            <span class="ph">[esummit@ecell.iith.ac.in]</span> &nbsp;•&nbsp; <span class="ph">[ecell.iith.ac.in]</span> &nbsp;•&nbsp; <span class="ph">[DD–DD MONTH 2026]</span>
+          </p>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand"><strong>ORIGIN</strong><span class="footer-dot"></span><span>E-Summit 2026 • E-Cell IIT Hyderabad</span></div>
+          <div class="slide-num">21 / 21</div>
+        </footer>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const shells = Array.from(document.querySelectorAll('.slide-shell'));
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const hudCounter = document.getElementById('hudCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const gridBtn = document.getElementById('gridBtn');
+      const closeGridBtn = document.getElementById('closeGridBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      let currentIdx = 0;
+
+      // Responsive 16:9 slide scaling
+      function updateScale() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const maxW = vw * 0.94;
+        const maxH = vh * 0.90;
+        const scale = Math.min(maxW / 1280, maxH / 720, 1.35);
+        document.documentElement.style.setProperty('--slide-scale', scale.toFixed(4));
+      }
+      window.addEventListener('resize', updateScale);
+      updateScale();
+
+      // Build slide index overview
+      slides.forEach((slide, i) => {
+        const item = document.createElement('div');
+        item.className = 'overview-item';
+        const title = slide.dataset.title || `Slide ${i + 1}`;
+        item.innerHTML = `<div style="font-size:11px;font-weight:700;color:#2473A8;letter-spacing:0.1em;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+                          <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-top:4px;">${title.replace(/^\d+\.\s*/, '')}</div>`;
+        item.addEventListener('click', () => {
+          overviewModal.classList.remove('open');
+          goToSlide(i);
+        });
+        overviewGrid.appendChild(item);
+      });
+
+      function updateCounter(idx) {
+        currentIdx = idx;
+        hudCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
+
+      function goToSlide(idx) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        shells[clamped].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateCounter(clamped);
+      }
+
+      // IntersectionObserver for animations & active slide tracking
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            const idx = slides.indexOf(entry.target);
+            if (idx !== -1) updateCounter(idx);
+          }
+        });
+      }, { threshold: 0.55 });
+
+      slides.forEach((s) => observer.observe(s));
+
+      // Buttons
+      prevBtn.addEventListener('click', () => goToSlide(currentIdx - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIdx + 1));
+      gridBtn.addEventListener('click', () => overviewModal.classList.add('open'));
+      closeGridBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') overviewModal.classList.remove('open');
+          return;
+        }
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
+          e.preventDefault();
+          goToSlide(currentIdx + 1);
+        } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+          e.preventDefault();
+          goToSlide(currentIdx - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.add('open');
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(slides.length - 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
